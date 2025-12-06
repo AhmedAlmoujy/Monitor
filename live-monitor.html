@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Security Monitoring - UBA Analytics</title>
+    <link rel="stylesheet" href="live-monitor.css">
+</head>
+
+<body>
+    <div class="monitor-header">
+        <div class="header-left">
+            <h1 class="monitor-title">UBA Security Monitor</h1>
+            <div class="live-indicator">
+                <span class="pulse-dot"></span>
+                <span class="live-text">LIVE</span>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="current-time" id="current-time"></div>
+        </div>
+    </div>
+
+    <div class="monitor-container">
+        <!-- Stats Overview -->
+        <div class="stats-bar">
+            <div class="stat-card">
+                <div class="stat-icon normal-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                        <polyline points="22 4 12 14.01 9 11.01" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Normal Events</div>
+                    <div class="stat-value" id="normal-count">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon anomaly-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10" />
+                        <line x1="12" y1="8" x2="12" y2="12" />
+                        <line x1="12" y1="16" x2="12.01" y2="16" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Anomalies</div>
+                    <div class="stat-value anomaly" id="anomaly-count">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon threat-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <path d="M12 8v4m0 4h.01" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Threats Detected</div>
+                    <div class="stat-value threat" id="threat-count">0</div>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon rate-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                </div>
+                <div class="stat-info">
+                    <div class="stat-label">Events/Min</div>
+                    <div class="stat-value" id="event-rate">0</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Content Area -->
+        <div class="content-grid">
+            <!-- Terminal Monitor Box (Black Box) -->
+            <div class="terminal-monitor-box">
+                <div class="terminal-header-bar">
+                    <span class="terminal-title">Live Event Stream</span>
+                    <span class="terminal-status">
+                        <span class="streaming-dot"></span>
+                        STREAMING
+                    </span>
+                </div>
+                <div class="terminal-output" id="terminal-output">
+                    <!-- Live JSON events will stream here -->
+                </div>
+            </div>
+
+            <!-- Sidebar -->
+            <div class="sidebar-section">
+                <!-- Threat Distribution -->
+                <div class="panel">
+                    <h3 class="panel-title">Threat Distribution</h3>
+                    <div class="threat-list" id="threat-list">
+                        <div class="threat-item">
+                            <span class="threat-name">Reconnaissance</span>
+                            <span class="threat-percent" id="recon-percent">0%</span>
+                        </div>
+                        <div class="threat-item">
+                            <span class="threat-name">Normal</span>
+                            <span class="threat-percent" id="normal-percent">0%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Anomalies -->
+                <div class="panel">
+                    <h3 class="panel-title">High Risk Events</h3>
+                    <div class="high-risk-list" id="high-risk-list">
+                        <!-- High risk events will be added here -->
+                    </div>
+                </div>
+
+                <!-- System Status -->
+                <div class="panel">
+                    <h3 class="panel-title">System Status</h3>
+                    <div class="status-list">
+                        <div class="status-row">
+                            <span class="status-dot active"></span>
+                            <span>ML Model Active</span>
+                        </div>
+                        <div class="status-row">
+                            <span class="status-dot active"></span>
+                            <span>Data Stream Connected</span>
+                        </div>
+                        <div class="status-row">
+                            <span class="status-dot active"></span>
+                            <span>Alert System Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Anomaly Score Chart -->
+        <div class="chart-section">
+            <div class="section-header">
+                <h2>Anomaly Score Timeline</h2>
+                <div class="event-counter">
+                    Total Events: <span id="total-events">0</span>
+                </div>
+            </div>
+            <canvas id="anomaly-chart"></canvas>
+        </div>
+    </div>
+
+    <script src="live-monitor.js"></script>
+</body>
+
+</html>
